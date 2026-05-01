@@ -1,0 +1,617 @@
+{
+  "name": "AI Client Inquiry Manager",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b070f85b-5dc4-4ed3-8d34-b6f6e83e06b5",
+              "leftValue": "={{$json.lead_quality}}",
+              "rightValue": "Hot Lead",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -784
+      ],
+      "id": "80d61be8-dcbb-4dea-a8f6-b10a2c594e28",
+      "name": "IF - Hot Lead"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_kCd_rSPyTaPIYcKIYhyxk-UFGpjsrtTqKuSgTL_dsQ",
+          "mode": "list",
+          "cachedResultName": "AI Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_kCd_rSPyTaPIYcKIYhyxk-UFGpjsrtTqKuSgTL_dsQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_kCd_rSPyTaPIYcKIYhyxk-UFGpjsrtTqKuSgTL_dsQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $('Clean Lead Data').item.json.name }}",
+            "Email ": "={{ $('Clean Lead Data').item.json.email }}",
+            "Service": "={{ $('Clean Lead Data').item.json.service }}",
+            "Lead Quality ": "={{$json.lead_quality}}",
+            "Summary ": "={{$json.summary}}",
+            "Date": "={{$now}}",
+            " Company ": "={{ $('Clean Lead Data').item.json.company }}",
+            "Budget ": "={{ $('Clean Lead Data').item.json.budget }}",
+            "Deadline ": "={{ $('Clean Lead Data').item.json.deadline }}",
+            "Message ": "={{ $('Clean Lead Data').item.json.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Company ",
+              "displayName": " Company ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget ",
+              "displayName": "Budget ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deadline ",
+              "displayName": "Deadline ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message ",
+              "displayName": "Message ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Quality ",
+              "displayName": "Lead Quality ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency ",
+              "displayName": "Urgency ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary ",
+              "displayName": "Summary ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recommended Action ",
+              "displayName": "Recommended Action ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status ",
+              "displayName": "Status ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        -192
+      ],
+      "id": "2e6cfb8d-805e-4772-8d11-4fb2d2a0675b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vUKFRDfGCU29D5hG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d61b2312-cbef-4e4d-9100-e9a6caf985b0",
+              "leftValue": "={{$json.lead_quality}}",
+              "rightValue": "Spam / Not Relevant",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -208
+      ],
+      "id": "faf97d21-66d4-46f6-8da5-785452fcf6ff",
+      "name": "IF - Spam / Not Relevant"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "08bc4d8d-8c36-4db1-a6b5-217aebf6e327",
+              "leftValue": "={{$json.lead_quality}}",
+              "rightValue": "Support Question",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -352
+      ],
+      "id": "14106ae7-562b-45aa-9752-bf589e203084",
+      "name": "IF - Support Question"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "08bc4d8d-8c36-4db1-a6b5-217aebf6e327",
+              "leftValue": "={{$json.lead_quality}}",
+              "rightValue": "Cold Lead",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -496
+      ],
+      "id": "1991e517-a4e2-40f7-9bf7-f055e51b8ac0",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "55679e98-1af0-4a82-9541-46a07b3a89df",
+              "leftValue": "={{$json.lead_quality}}",
+              "rightValue": "Warm Lead",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -640
+      ],
+      "id": "f408fc71-e6dd-4859-93dd-59e1ce5dc8e8",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get raw AI response\nconst raw = $json;\n\n// Try to find the actual text content\nlet text = \"\";\n\nif (raw.message?.content) {\n  text = raw.message.content;\n} else if (raw.content?.[0]?.text) {\n  text = raw.content[0].text;\n} else if (typeof raw === \"string\") {\n  text = raw;\n}\n\n// Clean unwanted characters (like \\n, backslashes)\ntext = text.replace(/\\\\n/g, \"\").replace(/\\\\/g, \"\").trim();\n\n// Extract JSON from the text\nlet parsed;\n\ntry {\n  parsed = JSON.parse(text);\n} catch (e) {\n  parsed = {\n    service_detected: \"Unknown\",\n    lead_quality: \"Manual Review\",\n    urgency: \"Unknown\",\n    summary: text,\n    suggested_reply: \"\",\n    recommended_action: \"\"\n  };\n}\n\n// Return clean structured data\nreturn {\n  json: {\n    ...parsed\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -704,
+        -272
+      ],
+      "id": "c13e1c0d-a4ec-4307-8d2b-2eef09aee7ee",
+      "name": "Parse AI Output"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an AI lead qualification assistant.\n\nAnalyze this client inquiry and return ONLY valid JSON.\n\nLead details:\nName: {{$json.name}}\nEmail: {{$json.email}}\nCompany: {{$json.company}}\nService Needed: {{$json.service}}\nBudget: {{$json.budget}}\nDeadline: {{$json.deadline}}\nMessage: {{$json.message}}\n\nClassify the lead into ONE category:\n- Hot Lead\n- Warm Lead\n- Cold Lead\n- Support Question\n- Spam / Not Relevant\n\nRules:\nHot Lead = clear service needed + good budget + urgent deadline\nWarm Lead = interested but not urgent OR budget unclear\nCold Lead = low budget OR unclear intent\nSupport Question = asking for help or issue\nSpam / Not Relevant = nonsense or unrelated\n\nAlso determine urgency:\n- High\n- Medium\n- Low\n\nReturn ONLY this JSON format:\n{\n  \"service_detected\": \"\",\n  \"lead_quality\": \"\",\n  \"urgency\": \"\",\n  \"summary\": \"\",\n  \"suggested_reply\": \"\",\n  \"recommended_action\": \"\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        -1056,
+        -272
+      ],
+      "id": "ef31d209-5c4c-46fa-b5d8-2b6f33d32070",
+      "name": "Analyze Lead",
+      "credentials": {
+        "openAiApi": {
+          "id": "ELhrMOeKeVCrxNGW",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text =\n  $json.pretty ||\n  $json.body?.pretty ||\n  $json.body?.rawRequest ||\n  \"\";\n\nfunction extract(label, nextLabel) {\n  const start = text.indexOf(label);\n  if (start === -1) return \"\";\n\n  const valueStart = start + label.length;\n  const end = nextLabel ? text.indexOf(nextLabel, valueStart) : text.length;\n\n  return text\n    .substring(valueStart, end === -1 ? text.length : end)\n    .trim()\n    .replace(/^,/, \"\")\n    .replace(/,$/, \"\")\n    .trim();\n}\n\nconst service = extract(\"Service Needed:\", \"Budget:\");\n\nreturn {\n  json: {\n    name: extract(\"Full Name:\", \"Email:\"),\n    email: extract(\"Email:\", \"Company Name:\"),\n    company: extract(\"Company Name:\", \"Service Needed:\"),\n    service,\n    budget: extract(\"Budget:\", \"Deadline:\"),\n    deadline: extract(\"Deadline:\", \"Message:\"),\n    message: extract(\"Message:\", null),\n    service_clean: service.toLowerCase()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1264,
+        -272
+      ],
+      "id": "e99c707d-6e2d-4f37-aa3c-01a406a5da79",
+      "name": "Clean Lead Data"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-form",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1520,
+        -272
+      ],
+      "id": "361bffd9-f6b3-4b94-9ccd-be1faef81dc4",
+      "name": "Webhook",
+      "webhookId": "bb01f069-8a18-49a7-9aea-f9fa31077767"
+    },
+    {
+      "parameters": {
+        "content": "## AI Lead Automation Workflow\n\nThis system automatically:\n1. Captures leads from a form (Webhook)\n2. Cleans and structures the data\n3. Uses AI to analyze the lead\n4. Classifies lead quality (Hot, Warm, Cold, etc.)\n5. Routes the lead based on priority\n6. Stores the result in Google Sheets (CRM)\n\nGoal:\nReduce manual work and respond to leads faster.",
+        "height": 272,
+        "width": 416
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -1360
+      ],
+      "typeVersion": 1,
+      "id": "e5d57cc0-bc02-4165-9380-3bb6d0e2034b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Lead Processing Flow\n\n• Webhook\nCaptures incoming form data from Jotform.\n\n• Clean Lead Data\nTransforms raw input into structured fields (name, email, service, etc.)\n\n• Analyze Lead (AI)\nUses AI to:\n- Understand client needs\n- Classify lead quality (Hot, Warm, Cold)\n- Determine urgency\n- Generate summary & suggested action\n\n• Parse AI Output\nConverts AI response into clean JSON fields for automation use.\n\nResult:\nA structured and intelligent lead ready for routing.",
+        "height": 384,
+        "width": 1472,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1968,
+        -432
+      ],
+      "typeVersion": 1,
+      "id": "c81af600-716e-42a5-b5df-3e1f155307ed",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Lead Routing System (Decision Logic)\n\nThese IF nodes classify and route each lead based on AI output.\n\n\n\n\n\nFlow:\n\n\n\n1. IF - Hot Lead\n   → High priority → immediate action\n\n\n\n\n\n\n\n2. IF - Warm Lead\n   → Interested → follow-up needed\n\n\n\n\n\n\n3. IF - Cold Lead\n   → Low intent → minimal action\n\n\n\n\n\n\n\n4. IF - Support Question\n   → Routed to support handling\n\n\n\n\n\n5. IF - Spam / Not Relevant\n   → Ignored or filtered out\n\n\n\n\nLogic:\nEach IF checks the value of \"lead_quality\".\n\nOnly one path is executed per lead (sequential routing).\n\nPurpose:\nEnsure every lead is handled appropriately based on priority.",
+        "height": 1200,
+        "width": 592,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -304,
+        -976
+      ],
+      "typeVersion": 1,
+      "id": "beae195c-4e0d-4fd1-b8d1-eb136b93dbe2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Data Storage (CRM)\n\nAll processed leads are stored in Google Sheets.\n\nThis enables:\n- Lead tracking and monitoring\n- Follow-up management\n- Historical data analysis\n\nPurpose:\nEnsure no lead is lost and all data is organized.",
+        "height": 608,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        656,
+        -448
+      ],
+      "typeVersion": 1,
+      "id": "c39acb5e-b378-4606-9c15-093c4ac2c5fa",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## AI Client Inquiry Manager Workflow",
+        "height": 1680,
+        "width": 4320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2192,
+        -1392
+      ],
+      "typeVersion": 1,
+      "id": "6454a1ef-63e5-4e03-ad08-f7bdc4fffc3d",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "IF - Hot Lead": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Spam / Not Relevant": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Support Question": {
+      "main": [
+        [],
+        [
+          {
+            "node": "IF - Spam / Not Relevant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "IF - Support Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Output": {
+      "main": [
+        [
+          {
+            "node": "IF - Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Lead": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Analyze Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Clean Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "94530222-e4e5-46ef-926e-c05c59301827",
+  "meta": {
+    "instanceId": "dcf8d1570722dfbf9e607d62fee50378633992c5cf04c948dc571b311a2d6e8d"
+  },
+  "id": "iwdfytPPtkFrccn8",
+  "tags": []
+}
